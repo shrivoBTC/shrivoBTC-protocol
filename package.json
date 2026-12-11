@@ -1,0 +1,19 @@
+{
+  "name": "shrivo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "devDependencies": {
+    "@fontsource/bai-jamjuree": "^5.3.1",
+    "@fontsource/chakra-petch": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "sharp": "^0.35.6"
+  },
+  "scripts": {
+    "assets": "node scripts/assets.mjs",
+    "build": "node scripts/build.mjs && node scripts/gates.mjs && node scripts/mutate.mjs",
+    "serve": "node scripts/serve.mjs dist 4517"
+  }
+}

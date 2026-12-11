@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SHRIVO | Logo tile art beside one Solana token board</title>
+<meta name="description" content="Rebuild any image using 576 tiles, privately, and follow boosted Solana tokens using DexScreener figures.">
+<meta name="theme-color" content="{{THEME}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SHRIVO | Any logo, squared up">
+<meta property="og:description" content="Browser tile painter and rolling Solana token board.">
+<meta property="og:url" content="{{DOMAIN}}">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./touch.png">
+<link rel="preload" href="./logo.png" as="image">
+<link rel="stylesheet" href="./styles.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+
+<header class="hd" id="hd">
+  <div class="wrap hd-in">
+    <a class="brand" href="#top"><img src="./logo-64.png" alt="" width="30" height="30"><span>SHRIVO</span></a>
+    <nav class="nav" id="nav" aria-label="Page sections">
+      <a href="#tokens">Tokens</a><a href="#steps">Steps</a><a href="#painter">Painter</a><a href="#facts">Facts</a><a href="#/draft">Draft</a><a href="#/docs">Docs</a>
+    </nav>
+    <div class="hd-r">
+      <button class="menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i></button>
+      <button class="bt sm ol wallet" type="button" disabled>Wallet &middot; soon</button>
+      {{SOCIAL}}
+    </div>
+  </div>
+  <div class="wrap ca-wrap">{{CA}}</div>
+</header>
+<nav class="drawer" id="drawer" aria-label="Menu">
+  <a href="#tokens">Tokens</a><a href="#steps">Steps</a><a href="#painter">Painter</a><a href="#facts">Facts</a><a href="#/draft">Draft a card</a><a href="#/docs">Docs</a>
+  <button class="bt sm ol" type="button" disabled>Wallet &middot; soon</button>
+</nav>
+
+<main id="top">
+<div data-view="home">
+
+<section class="hero" id="hero">
+  <div class="mesh" aria-hidden="true" data-depth="0.35"><i class="m1"></i><i class="m2"></i><i class="m3"></i></div>
+  <div class="fieldw" aria-hidden="true" data-depth="0.18"><canvas id="field"></canvas></div>
+  <div class="blockw" data-r style="--d:0">
+    <div class="blockp" data-depth="-0.12">
+      <canvas id="hblock" width="480" height="480" role="img" aria-label="The SHRIVO mark rebuilt from coloured squares"></canvas>
+      <i class="scan" id="scan" aria-hidden="true"></i>
+      <i class="corner"></i><i class="corner b"></i>
+    </div>
+    <div class="blabel"><span><img src="./logo.png" alt="SHRIVO logo" width="22" height="22" class="blabel-logo"> <span id="hname">24 &times; 24 grid</span></span><span id="hphase" class="hot">finished</span></div>
+  </div>
+  <div class="pill" data-r style="--d:100" id="pill" data-feed="wait"><i class="dot"></i><span id="pill-text">Connecting feed</span></div>
+  <h1 class="h1" data-r style="--d:200">
+    <span class="ln" style="--d:300"><span>Any logo,</span></span>
+    <span class="ln" style="--d:420"><span class="grey">squared up.</span></span>
+  </h1>
+  <p class="lede" data-r style="--d:650">SHRIVO rebuilds any image using 576 coloured tiles, right inside this tab. Underneath runs one rolling board covering boosted Solana tokens.</p>
+  <div class="acts" data-r style="--d:800">
+    <a class="bt lg gd" href="#painter">Try the painter</a>
+    <a class="bt lg ol" href="#tokens">Browse tokens</a>
+  </div>
+  <div class="cue" aria-hidden="true"><i></i></div>
+</section>
+
+<div class="ticker" aria-label="Price ticker">
+  <div class="ticker-track" id="ticker"><span class="tick-wait">Prices loading</span></div>
+</div>
+
+<section class="sec" id="tokens">
+  <div class="wrap">
+    <div class="sh">
+      <h2 class="h2" data-r><span class="ln"><span>Boost leaderboard.</span></span></h2>
+      <p class="sub" data-r style="--d:120">Solana leaders by DexScreener boost total, refreshed each minute. Boosts are paid promotion, so rank measures attention, never quality.</p>
+    </div>
+    <div class="cbar" data-r style="--d:160">
+      <div class="tabs" role="group" aria-label="Sort board">
+        <button type="button" data-sort="boost" class="on" aria-pressed="true">Boost</button>
+        <button type="button" data-sort="change" aria-pressed="false">Movers</button>
+        <button type="button" data-sort="volume" aria-pressed="false">Volume</button>
+        <button type="button" data-sort="liquidity" aria-pressed="false">Depth</button>
+      </div>
+      <label class="find">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Filter by symbol or name" aria-label="Filter tokens" spellcheck="false" autocomplete="off">
+      </label>
+    </div>
+    <p class="feed-error" id="feed-error" role="status" hidden></p>
+    <div class="board" data-r style="--d:200">
+      <div class="row head" aria-hidden="true"><span class="c-rank">#</span><span></span><span>Token</span><span class="c">Price</span><span class="c">24h</span><span class="c">Volume</span><span class="c">Liquidity</span></div>
+      {{OWNROW}}
+      <div class="rows" id="rows">{{SKELETONS}}</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="steps">
+  <div class="wrap">
+    <div class="sh"><h2 class="h2" data-r><span class="ln"><span>Four small steps.</span></span></h2></div>
+    <div class="stack">
+      <article class="st spot" style="--i:0"><div><div class="kicker">01 / choose</div><h3>Drop in artwork.</h3><p>PNG, JPG and WebP files all work. Chunky outlines and strong contrast survive shrinking best.</p></div><div class="art"><canvas width="96" height="96" data-stage="0" aria-hidden="true"></canvas></div></article>
+      <article class="st spot" style="--i:1"><div><div class="kicker">02 / tile</div><h3>See squares form.</h3><p>SHRIVO resamples that file at 24 by 24, then stacks tiles bottom edge first. Nothing leaves your device.</p></div><div class="art"><canvas width="96" height="96" data-stage="1" aria-hidden="true"></canvas></div></article>
+      <article class="st spot" style="--i:2"><div><div class="kicker">03 / keep</div><h3>Take it home.</h3><p>Download that mosaic, crisp PNG format, then post it anywhere you like.</p></div><div class="art"><canvas width="96" height="96" data-stage="2" aria-hidden="true"></canvas></div></article>
+      <article class="st spot" style="--i:3"><div><div class="kicker">04 / later</div><h3>Mint it, someday.</h3><p>Writing artwork onto Solana has not been built. Until it ships, that control stays disabled.</p><button class="bt sm ol" type="button" disabled>Minting &middot; soon</button></div><div class="art"><canvas width="96" height="96" data-stage="3" aria-hidden="true"></canvas></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper" id="painter">
+  <div class="wrap">
+    <div class="sh">
+      <h2 class="h2" data-r><span class="ln"><span>Peek inside the grid.</span></span><span class="ln" style="--d:90"><span class="grey">Square after square.</span></span></h2>
+      <p class="sub" data-r style="--d:150">Left: a running list showing every square by hex value. Right: that image assembling. Swap files whenever you like.</p>
+    </div>
+    <div class="demo" data-r style="--d:200">
+      <div class="demo-h"><span>Tile painter &middot; <b id="dcount">576</b> / 576 squares</span><span>Runs locally, inside this browser</span></div>
+      <div class="demo-b">
+        <div class="log" id="log" aria-hidden="true"></div>
+        <div class="dblk" id="drop">
+          <canvas id="dcv" width="480" height="480" role="img" aria-label="Tiled preview, chosen image"></canvas>
+          <div class="blabel"><span id="dname">SHRIVO mark</span><span>row <b id="drow">24</b> / 24</span></div>
+        </div>
+      </div>
+      <div class="demo-f">
+        <label class="bt gd" for="file">Choose image</label>
+        <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif" class="vh">
+        <button class="bt ol" type="button" id="save">Save PNG</button>
+        <button class="bt ol" type="button" id="reset">Reset</button>
+        <button class="bt ol" type="button" disabled>Solana minting &middot; soon</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper flush" id="facts">
+  <div class="wrap">
+    <div class="sh"><h2 class="h2" data-r><span class="ln"><span>Small tool.</span></span><span class="ln" style="--d:90"><span class="grey">Plain facts.</span></span></h2></div>
+    <div class="nums">
+      <div class="nb" data-r><b data-n="576">576</b><span>squares make up one finished mosaic</span></div>
+      <div class="nb" data-r style="--d:100"><b data-n="24">24</b><span>rows, stacked upward from below</span></div>
+      <div class="nb" data-r style="--d:200"><b data-n="0">0</b><span>uploads: our painter keeps every file local</span></div>
+      <div class="nb" data-r style="--d:300"><b data-n="60" data-suffix="s">60s</b><span>gap separating board refreshes</span></div>
+    </div>
+    <div class="live" data-r>
+      <div><b id="s-count">-</b><span>Tokens listed</span></div>
+      <div><b id="s-volume">-</b><span>Combined volume</span></div>
+      <div><b id="s-up">-</b><span>Rising today</span></div>
+      <div><b id="s-slot">-</b><span>Solana slot</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2 class="h2" data-r><span class="ln"><span>Grab any image.</span></span><span class="ln" style="--d:90"><span class="hot">Tile it up.</span></span></h2>
+  <p class="sub" data-r style="--d:150">Free to use, without accounts or wallets.</p>
+  <div class="acts" data-r style="--d:250">
+    <a class="bt lg gd" href="#painter">Start tiling</a>
+    <button class="bt lg ol" type="button" disabled>Wallet connect &middot; soon</button>
+  </div>
+</section>
+</div>
+
+<section class="pg" data-view="draft" hidden>
+  <div class="wrap">
+    <div class="ph"><h1 class="h2" data-r><span class="ln"><span>Draft a card.</span></span></h1><p data-r style="--d:120">Preview how artwork, title and ticker sit together. Nothing gets created or transmitted, because launching has not been built.</p></div>
+    <div class="lay">
+      <div>
+        <div class="box" data-r style="--d:180">
+          <h3>Card details</h3>
+          <p>Kept only while this tab stays open.</p>
+          <label class="drop" id="ddrop" for="dfile"><span class="pv" id="dpv">+</span><span><b id="ddrop-title">Add artwork</b><span>Square pictures read best. Most image formats work, under fifteen megabytes. Click, or drag one onto this box.</span></span></label>
+          <input type="file" id="dfile" accept="image/png,image/jpeg,image/webp,image/gif" class="vh">
+          <div class="r2">
+            <div class="fl"><label for="d-name">Title</label><input class="fi" id="d-name" maxlength="32" placeholder="Orange Comet" autocomplete="off"></div>
+            <div class="fl"><label for="d-symbol">Ticker</label><input class="fi mn" id="d-symbol" maxlength="10" placeholder="COMET" autocomplete="off"></div>
+          </div>
+          <div class="fl"><label for="d-story">Blurb <i>optional</i></label><textarea class="fi" id="d-story" maxlength="500" placeholder="Short pitch, roughly two lines"></textarea></div>
+          <div class="r2">
+            <div class="fl"><label for="d-link">Website <i>optional</i></label><input class="fi" id="d-link" type="url" placeholder="https://" autocomplete="off"></div>
+            <div class="fl"><label for="d-buy">Opening purchase <i>soon</i></label><input class="fi mn" id="d-buy" value="0 SOL" disabled></div>
+          </div>
+        </div>
+      </div>
+      <div class="side" data-r style="--d:300">
+        <div class="prev">
+          <div class="prev-top"><span class="pv" id="p-logo"></span><div><b id="p-name">Untitled card</b><span id="p-symbol">$TICKER</span></div></div>
+          <p class="prev-story" id="p-story" hidden></p>
+          <div class="pblk"><canvas id="p-mosaic" width="24" height="24" role="img" aria-label="Mosaic preview"></canvas><p id="p-note">Mosaic shows up once artwork lands.</p></div>
+        </div>
+        <div class="box">
+          <div class="kv"><div><span>Mosaic</span><span>24 &times; 24</span></div><div><span>Stored where</span><span>This tab</span></div><div><span>Network writes</span><span>None</span></div></div>
+          <button class="bt lg fw ol" type="button" id="d-save" disabled>Save mosaic</button>
+          <button class="bt lg fw gd" type="button" disabled>Launching &middot; soon</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pg" data-view="token" hidden>
+  <div class="wrap">
+    <div class="ch" data-r>
+      <span class="logo big" id="t-logo"></span>
+      <div class="ch-id"><span class="chip" id="t-chip">Loading figures</span><h1><span id="t-symbol">-</span> <small id="t-name">-</small></h1><button type="button" class="taddr" id="t-addr" aria-label="Copy mint"></button></div>
+      <div class="acts"><a class="bt gd" id="t-dex" target="_blank" rel="noopener">DexScreener</a><a class="bt ol" id="t-scan" target="_blank" rel="noopener">Solscan</a></div>
+    </div>
+    <div class="facts" data-r style="--d:100">
+      <div><i>Price</i><b id="t-price">-</b></div>
+      <div><i>24h move</i><b id="t-change">-</b></div>
+      <div><i>Volume</i><b id="t-volume">-</b></div>
+      <div><i>Liquidity</i><b id="t-liquidity">-</b></div>
+    </div>
+    <div class="cg">
+      <div class="box bbox spot" data-r style="--d:160"><h3>Tile view</h3><p>This logo, shrunk onto 24 columns by 24 rows.</p><div class="bview"><canvas id="t-mosaic" width="24" height="24" role="img" aria-label="Mosaic built using this logo"></canvas><div class="blabel"><span id="t-mosaic-name">-</span><span>preview only</span></div></div></div>
+      <div class="box spot" data-r style="--d:220"><h3>Progress</h3>
+        <ol class="steps">
+          <li class="done" id="st-found"><span class="tile"></span><div><b>Located</b><small>Mint address read.</small></div><em>done</em></li>
+          <li class="now" id="st-data"><span class="tile"></span><div><b>Figures</b><small>Pulled via DexScreener.</small></div><em></em></li>
+          <li class="later" id="st-art"><span class="tile"></span><div><b>Mosaic</b><small>Drawn locally.</small></div><em></em></li>
+          <li class="later"><span class="tile"></span><div><b>Minted</b><small>Not available yet.</small></div><em>soon</em></li>
+        </ol>
+        <button class="bt sm ol" type="button" disabled>Mint tiles &middot; soon</button>
+      </div>
+      <div class="box spot" data-r style="--d:260"><h3>Market pair</h3><div class="kv"><div><span>Exchange</span><span id="t-venue">-</span></div><div><span>Quoted against</span><span id="t-quote">-</span></div><div><span>Board place</span><span id="t-rank">-</span></div></div>
+        <details class="more"><summary>Reading these numbers</summary><p>Volume counts trades during the past twenty-four hours. Liquidity measures funds pooled for swapping; thin pools move sharply.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pg" data-view="docs" hidden>
+  <div class="wrap">
+    <div class="ph"><h1 class="h2" data-r><span class="ln"><span>Questions, answered.</span></span></h1><p data-r style="--d:120">Short notes covering what works today.</p></div>
+    <div class="faq" data-r style="--d:200">
+      <details open><summary>What does SHRIVO do?</summary><div><p>Two things. It redraws images using 576 flat tiles, plus lists Solana tokens currently paying for boosts.</p></div></details>
+      <details><summary>Is artwork uploaded anywhere?</summary><div><p>No. Resizing and drawing both happen locally. Closing this tab forgets everything.</p></div></details>
+      <details><summary>Which service supplies prices?</summary><div><p>DexScreener's public API. SHRIVO asks again every sixty seconds while you keep looking.</p></div></details>
+      <details><summary>What exactly is meant by boost?</summary><div><p>Paid promotion bought through DexScreener. High placement shows spending, not merit, so research anything before touching it.</p></div></details>
+      <details><summary>Is launching or minting possible?</summary><div><p>Not today. Those buttons remain greyed out until real code backs them.</p></div></details>
+      <details><summary>Is there an official SHRIVO token?</summary><div><p>Check that top bar. Only an address printed there counts.</p></div></details>
+      <details><summary>Will this ever ask for private keys?</summary><div><p>Never. Wallet linking has not been built, so signatures are never requested.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="pg" data-view="missing" hidden>
+  <div class="wrap">
+    <div class="ph"><h1 class="h2">Blank square.</h1><p>No page lives under that link.</p><div class="acts"><a class="bt" href="#top">Return home</a></div></div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-g">
+      <div><h5>SHRIVO</h5><p>Browser toy for logo tile art, alongside live figures covering boosted Solana tokens.</p></div>
+      <div><h5>Explore</h5><a class="ft-link" href="#tokens">Token board</a><a class="ft-link" href="#steps">Four steps</a><a class="ft-link" href="#painter">Tile painter</a><a class="ft-link" href="#/draft">Card drafts</a><a class="ft-link" href="#/docs">Docs</a></div>
+      <div><h5>Data from</h5>{{SOURCES}}</div>
+      <div><h5>Follow</h5>{{FOOTSOCIAL}}</div>
+    </div>
+    <div class="ft-b"><span>SHRIVO stands alone, unaffiliated with Solana Foundation, DexScreener or pump.fun.</span><span>Not financial advice.</span>{{FOOTCA}}</div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

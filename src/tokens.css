@@ -1,0 +1,45 @@
+/*
+  PALETTE PROVENANCE (the only file with colour literals)
+  Sampled from brand/LOGO SHRIVO PNG.png, 2000x2000, dominant exact pixels:
+    #000000  88.47%  field
+    #fb7600   5.95%  upper arcs (orange)
+    #fcfcfc   4.76%  lower arcs (white)
+  Every other colour below is a mix of those three.
+*/
+:root {
+  --brand-black: #000000;
+  --brand-orange: #fb7600;
+  --brand-white: #fcfcfc;
+
+  --color-bg: var(--brand-black);
+  --color-fg: var(--brand-white);
+  --color-accent: var(--brand-orange);
+  --color-mute: color-mix(in srgb, var(--brand-white) 62%, var(--brand-black));
+  --color-dim: color-mix(in srgb, var(--brand-white) 46%, var(--brand-black));
+  --color-grey: color-mix(in srgb, var(--brand-white) 44%, var(--brand-black));
+  --color-card: color-mix(in srgb, var(--brand-orange) 3%, color-mix(in srgb, var(--brand-white) 4%, var(--brand-black)));
+  --color-card-2: color-mix(in srgb, var(--brand-orange) 5%, color-mix(in srgb, var(--brand-white) 8%, var(--brand-black)));
+  --color-block: color-mix(in srgb, var(--brand-orange) 6%, var(--brand-black));
+  --color-edge: color-mix(in srgb, var(--brand-white) 13%, var(--brand-black));
+  --color-line: color-mix(in srgb, var(--brand-white) 10%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--brand-white) 30%, transparent);
+  --color-hover: color-mix(in srgb, var(--brand-white) 5%, transparent);
+  --color-veil: color-mix(in srgb, var(--brand-black) 72%, transparent);
+  --color-veil-solid: color-mix(in srgb, var(--brand-black) 95%, transparent);
+  --color-shade: color-mix(in srgb, var(--brand-black) 60%, transparent);
+  --color-glow: color-mix(in srgb, var(--brand-orange) 16%, transparent);
+  --color-glow-strong: color-mix(in srgb, var(--brand-orange) 36%, transparent);
+  --color-spot: color-mix(in srgb, var(--brand-orange) 13%, transparent);
+  --color-glow-cta: color-mix(in srgb, var(--brand-orange) 18%, transparent);
+  --color-ring: color-mix(in srgb, var(--brand-orange) 10%, transparent);
+  --color-thumb: color-mix(in srgb, var(--brand-orange) 36%, var(--brand-black));
+  --color-thumb-end: color-mix(in srgb, var(--brand-orange) 16%, var(--brand-black));
+  --color-sheen: color-mix(in srgb, var(--brand-white) 10%, transparent);
+  --color-clear: transparent;
+
+  --color-paper: color-mix(in srgb, var(--brand-orange) 5%, var(--brand-white));
+  --color-ink: color-mix(in srgb, var(--brand-orange) 5%, var(--brand-black));
+  --color-ink-mute: color-mix(in srgb, var(--brand-black) 62%, var(--brand-white));
+  --color-ink-grey: color-mix(in srgb, var(--brand-black) 46%, var(--brand-white));
+  --color-ink-line: color-mix(in srgb, var(--brand-black) 12%, transparent);
+}
